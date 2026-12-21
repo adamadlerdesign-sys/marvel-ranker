@@ -1,6 +1,6 @@
 # Marvel Ranker
 
-One self-contained web app (`index.html`) that builds your definitive ranking of every Marvel film and show — 117 titles through July 2026, from *Howard the Duck* to *Spider-Man: Brand New Day* — through quick head-to-head matchups.
+One self-contained web app (`index.html`) that builds your definitive ranking of every Marvel film and show — 119 titles through December 2026, from *Howard the Duck* to *Avengers: Doomsday* — through quick head-to-head matchups.
 
 ## How it works
 
