@@ -4,9 +4,9 @@ One self-contained web app (`index.html`) that builds your definitive ranking of
 
 ## How it works
 
-Pick everything you've seen, optionally do a 10-second-per-title warm-up (Loved / Liked / Fine / Nah) that cuts matchups by about a third, then settle it in the arena: two posters, tap the better one. The engine uses binary insertion sort, so every pick is placed with transitive logic (if you ranked A over B and B over C, it never asks about A vs C) — a 60-title list takes roughly 300 matchups instead of 1,770 brute-force pairs. Progress autosaves in the browser after every tap, so you can close the tab and resume any time.
+Pick everything you've seen, optionally do a 10-second-per-title warm-up (Loved / Liked / Fine / Nah) that cuts matchups by about a third, then settle it in the arena: two posters, tap the better one, or swipe toward it on a phone. The engine uses binary insertion sort, so every pick is placed with transitive logic (if you ranked A over B and B over C, it never asks about A vs C) — a 60-title list takes roughly 300 matchups instead of 1,770 brute-force pairs. Progress autosaves in the browser after every tap, so you can close the tab and resume any time.
 
-Every poster in the arena, warm-up and podium flips over (the ⓘ button) to show the premise, director, cast and runtime — for when you can't quite place a title mid-matchup. When you finish you get the full ranked list with podium, category filters (MCU films, MCU TV, Fox, Sony, Marvel Television, classics), search, and drag-to-reorder editing. **Add a title** lets you pick a movie or show and drop it at the exact spot you want. Or let the matchups decide: adding a title you watch later only takes a handful of matchups, since it binary-searches into your existing list.
+Every poster in the arena, warm-up and podium flips over (the ⓘ button) to show the premise, director, cast and runtime — for when you can't quite place a title mid-matchup. When you finish you get the full ranked list with podium, category filters (MCU films, MCU TV, Fox, Sony, Marvel Television, classics), search, and editing: tap a title to move it to any spot (or drag on a computer), with undo. **Add a title** lets you pick a movie or show and drop it at the exact spot you want. Or let the matchups decide: adding a title you watch later only takes a handful of matchups, since it binary-searches into your existing list.
 
 ## Multiple lists
 
@@ -14,7 +14,7 @@ You can keep several rankings at once — say *MCU Movies*, *Full MCU*, and *The
 
 ## Sharing & comparing
 
-"Copy share link" produces a URL with your entire ranking encoded in the fragment — and the compare view shows your friend's **complete list in their own order** next to where you put each title, with tabs for your full list, a side-by-side of shared titles, and highlights; plus your complete list as shareable text — no server, no accounts. Friends' rankings are saved locally so you can re-compare any time. There are also raw share codes (for texting) and full save export/import (for moving devices).
+"Copy share link" produces a URL with your entire ranking encoded in the fragment — and the compare view shows your friend's **complete list in their own order** next to where you put each title, with tabs for your full list, a side-by-side of shared titles, and highlights; plus your complete list as shareable text — no server, no accounts. Friends' rankings are saved locally so you can re-compare any time. "Copy a backup" and "Restore a backup" on the home page move everything to another device.
 
 ## Hosting
 
