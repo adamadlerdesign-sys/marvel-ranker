@@ -38,4 +38,4 @@ Saves stay in the browser under `marvelRankerV2`, in the same shape as before wi
 
 ## Rights
 
-Unofficial fan site, not connected with Marvel or Disney. Posters belong to their studios and load from the sites that host them. The headline font is Barlow Condensed and the text font is Archivo, both under the SIL Open Font License and built into the file.
+Unofficial fan site, not connected with Marvel or Disney. Posters belong to their studios and load from the sites that host them. The headline font is Barlow Condensed Extra Bold Italic, spaced so letters never touch, and the text font is Archivo, both under the SIL Open Font License and built into the file.
