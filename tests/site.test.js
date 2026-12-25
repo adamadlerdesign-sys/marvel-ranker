@@ -2,7 +2,7 @@
 const { boot } = require('./page.js'), assert = require('assert'); let n = 0; const ok = m => { n++; console.log('ok  ' + m); };
 const rankAll = async a => { let k = 0; while (a.T.CUR === 'rank' && a.T.L().rank && k++ < 900) { a.T.pick(Math.min(a.T.PAIR.left, a.T.PAIR.right)); await a.wait(225); } return k; };
 (async () => {
-  let a = boot(); await a.wait(20); assert(/Rank every Marvel movie and show/.test(a.text())); assert.equal(a.$$('#wall .poster').length, 20); assert(!a.w.document.body.classList.contains('has-tabs')); ok('first visit, hero and poster wall');
+  let a = boot(); await a.wait(20); assert(/Rank every Marvel movie and show/.test(a.text())); assert.equal(a.$$('#wall .poster').length, 90); assert(!a.w.document.body.classList.contains('has-tabs')); ok('first visit, hero and moving poster wall');
   a.$('#inp-name').value = 'Adam'; await a.click('Make my first list'); assert.equal(a.$$('.preset').length, 5); await a.click('Quick start'); assert(/Pick five/.test(a.text())); assert.equal(a.$$('.tile').length, 119); assert(a.$('#pf-start').disabled); assert.equal(a.$('#pf-est').textContent, '5 more to go');
   for (const k of [0, 5, 8, 16, 17]) a.$(`.tile[data-idx="${k}"]`).click(); assert.equal(a.$('#pf-start').textContent, 'Start ranking'); await a.click('Start ranking'); assert.equal(a.T.CUR, 'rank'); assert(/VS/.test(a.text())); assert(a.$('.flipcard')); ok('quick start with five');
   a.T.pick(a.T.PAIR.left); await a.wait(230); const comps = a.state().lists[0].rank.comps; assert.equal(comps, 1); await a.key('u'); assert.equal(a.state().lists[0].rank.comps, 0); ok('a pick saves at once, and U takes it back');
