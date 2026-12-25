@@ -6,7 +6,7 @@ The site is one file, `index.html`, with no build step and nothing to install. I
 
 ## What it does
 
-- **Versus**: pick everything you've seen, do a quick warm-up if you like, then pick the better of two. Each title is compared with the middle of the part it could land in, so 60 titles take about 300 matchups instead of 1,770. *Too close, skip* puts two titles side by side. Progress saves after every tap.
+- **Versus**: start a new list or carry on with one of yours. Pick everything you've seen, do a quick warm-up if you like, then pick the better of two. Each title is compared with the middle of the part it could land in, so 60 titles take about 300 matchups instead of 1,770. *Too close, skip* puts two titles side by side. Progress saves after every tap.
 - **My list**: podium, search, filters, drag to reorder, add a title at any spot, and undo on every change. Arrows show how far a title moved since last time. Lock a list to keep its order as it is.
 - **Tiers**: S to D by tap or drag. Tiers never change the order of the list.
 - **Title pages**: your place, tier, grade out of 10, takes, and you against everyone.

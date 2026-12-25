@@ -539,6 +539,34 @@ header,.field,.vs,.flipcard .back,.btn{color:#fff}
 .mini p{margin:8px 0 18px;font-size:16px}
 .mini .icon-btn{color:#fff}
 @media (max-width:760px){.mini{min-height:0;margin-bottom:20px}.mini .wall{height:132px}.mini .intro-copy{padding:16px 0 20px}.mini .h-disp{font-size:clamp(34px,10vw,46px)!important}.mini p{margin:4px 0 14px;font-size:15px}}
+
+/* Versus start screen */
+.vs-top{min-height:236px}.vs-top p{max-width:30em}
+.vs-art{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;overflow:hidden;padding-top:26px}
+.vs-art>div{width:168px;flex:none;margin-bottom:-70px}.vs-art>div:first-child{transform:rotate(-7deg)}.vs-art>div:last-child{transform:rotate(7deg)}
+.vs-art .poster{box-shadow:0 14px 30px rgba(60,0,4,.45)}
+.vs-art .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-style:normal;background:#141012}
+.vs-h{font-size:clamp(28px,3.6vw,38px);margin:30px 0 14px}
+.starts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.start{background:var(--panel);border-radius:14px;padding:14px;text-align:left;color:var(--txt);display:flex;flex-direction:column;gap:12px;transition:background .15s}
+.start:hover{background:var(--hov)}
+.st-art{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.st-art i{aspect-ratio:2/3;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 22px/1 Archivo,sans-serif;color:var(--dim)}
+.st-t b,.vl-t b{display:block;font-size:18px;line-height:1.25}.st-t span,.vl-t span{font-size:14px;color:var(--dim)}
+.vls{display:grid;gap:10px}
+.vl{background:var(--panel);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:16px}
+.vl-art{display:flex;gap:5px;flex:none}.vl-art .poster{width:42px;border-radius:5px}.vl-art:empty{display:none}
+.vl-t{flex:1;min-width:0}.vl-t b{overflow-wrap:anywhere}.vl-t .bar-t{margin-top:8px;max-width:340px}
+.vl-b{display:flex;gap:8px;flex:none}
+.on-list{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 7px}.on-list b{color:var(--txt)}.on-list .link{min-height:44px;margin-left:8px;font-size:inherit}
+@media (max-width:900px) and (min-width:601px){.starts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.vs-top{min-height:0}.vs-art{display:none}.vs-top .intro-copy{padding:22px 0}}
+@media (max-width:600px){
+  .starts{grid-template-columns:1fr;gap:8px}.start{flex-direction:row;align-items:center;padding:10px 12px;gap:14px}.st-art{width:112px;flex:none;gap:4px}
+  .vs-h{margin:22px 0 10px}.vl{flex-wrap:wrap;gap:12px}.vl-b{width:100%}.vl-b .btn{flex:1}
+}
+.vs-top.intro{min-height:236px}
+@media (max-width:760px){.vs-top.intro{min-height:0}}
 /* full plots */
 .plot{display:grid;gap:8px}
 .plot-h{font-size:15px}
@@ -626,6 +654,7 @@ textarea.inp{display:block;font:16px/1.45 var(--body);min-height:120px;padding:1
   <section class="screen" id="scr-title"></section>
   <section class="screen" id="scr-everyone"></section>
   <section class="screen" id="scr-about"></section>
+  <section class="screen" id="scr-versus"></section>
 </main>
 
 <nav class="tabs" id="tabs" aria-label="Your list"></nav>
@@ -1471,9 +1500,9 @@ const ICON = {
   up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>',
   down:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg>'
 };
-const SCREENS = ['home','pick','tiers','rank','results','compare','board','title','everyone','about'];
+const SCREENS = ['home','pick','tiers','rank','results','compare','board','title','everyone','about','versus'];
 let CUR = 'home', ARG;
-const RENDER = ()=>({home:renderHome, pick:renderPick, tiers:renderTiers, rank:renderRank, results:renderResults, compare:renderCompare, board:renderBoard, title:renderTitle, everyone:renderEveryone, about:renderAbout});
+const RENDER = ()=>({home:renderHome, pick:renderPick, tiers:renderTiers, rank:renderRank, results:renderResults, compare:renderCompare, board:renderBoard, title:renderTitle, everyone:renderEveryone, about:renderAbout, versus:renderVersus});
 let FROM_BACK = false;
 function show(name, arg){
   // each screen is a browser-history step, so the phone's Back button moves inside the app
@@ -1642,12 +1671,7 @@ function openNewListModal(){
       <button class="preset" data-preset="custom"><b>Custom</b><span>Start from nothing</span></button>
     </div>`, [{label:'Cancel', cls:'minibtn'}]);
   $$('#modal-text .preset').forEach(b=>b.onclick = ()=>{
-    const key = b.dataset.preset;
-    const typed = ($('#nl-title').value||'').trim();
-    const title = typed || (PRESETS[key] && key!=='five' ? PRESETS[key].title : `My List ${S.lists.length+1}`);
-    const l = newListObj(title); if(key==='five') l.five = true;
-    S.lists.push(l); S.active = l.id;
-    pendingPreset = key; save(); closeModal(); show('pick');
+    const typed = ($('#nl-title').value||'').trim(); closeModal(); startList(b.dataset.preset, typed);
   });
 }
 function renameList(l){
@@ -1842,7 +1866,7 @@ function renderTiers(){
   const done = L().seen.length - L().tierQueue.length;
   root.innerHTML = `
     <div class="play-head">
-      <div class="kicker">${esc(L().title)}, warm-up</div>
+      ${playKick(L(), 'Warm-up for')}
       <h1 class="h-disp">How was it?</h1>
       <div class="prog-wrap"><div class="bar-t"><i style="width:${Math.round(100*done/L().seen.length)}%"></i></div>
         <div class="prog-meta"><span>${done} of ${L().seen.length} sorted</span><span>Go with your gut</span></div></div>
@@ -1905,7 +1929,7 @@ function renderRank(){
 function drawArena(root, head, pct, noteL, noteR){
   root.innerHTML = `
     <div class="play-head">
-      <div class="kicker">${esc(L().title)}</div>
+      ${playKick(L(), checking ? 'Double-checking' : 'You’re ranking')}
       <h1 class="h-disp">${head}</h1>
       <div class="prog-wrap"><div class="bar-t"><i style="width:${pct}%"></i></div>
         <div class="prog-meta"><span>${noteL}</span><span>${noteR}</span></div></div>
@@ -2475,17 +2499,18 @@ function movementHTML(l, i){
 }
 
 /* ---------- tabs ---------- */
-function goVersus(){
+// straight into the matchups of the open list
+function goRank(){
   const l = L(); if(!l) return show('home');
   if(!l.final && !l.rank && !(l.tierQueue && l.tierQueue.length)) return show('pick');
   show(l.tierQueue && l.tierQueue.length ? 'tiers' : 'rank');
 }
 function goList(){ const l = listWithOrder(); if(!l) return show('home'); if(l!==L()){ S.active = l.id; save(); } show('results'); }
-const GO = { results:goList, versus:goVersus, board:()=>show('board'), everyone:()=>show('everyone') };
+const GO = { results:goList, versus:()=>show('versus'), board:()=>show('board'), everyone:()=>show('everyone') };
 $('#tabs').innerHTML = [['results','My list','list'],['versus','Versus','vs'],['board','Tiers','tiers'],['everyone','Global','all']].map(([k,t,i])=>`<button data-go="${k}">${ICON[i]}<span>${t}</span></button>`).join('');
 $$('[data-go]').forEach(b=>b.addEventListener('click', ()=>GO[b.dataset.go]()));
 function drawTabs(name){
-  const on = { results:'results', title:'results', rank:'versus', tiers:'versus', board:'board', everyone:'everyone' }[name], left = L() ? Core.toPlace(L()) : 0;
+  const on = { results:'results', title:'results', rank:'versus', tiers:'versus', versus:'versus', board:'board', everyone:'everyone' }[name], left = L() ? Core.toPlace(L()) : 0;
   $$('[data-go]').forEach(b=>{ const me = b.dataset.go===on; b.classList.toggle('on', me); me ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'); b.hidden = !S.lists.length; });
   const v = $('#tabs [data-go=versus]'), dot = v.querySelector('.left'); if(dot) dot.remove();
   if(left) v.insertAdjacentHTML('beforeend', `<span class="left" role="img" aria-label="${left} left to place"></span>`);
@@ -2496,7 +2521,7 @@ function drawTabs(name){
 let heldTier = null;
 function renderBoard(){
   const root = $('#scr-board'), l = listWithOrder();
-  if(!l){ root.innerHTML = `<div class="scr-head"><h1 class="h-disp">Tiers</h1><p>Rank a few titles first, then sort them from S to D here.</p></div><button class="btn">Start ranking</button>`; root.querySelector('.btn').onclick = ()=>S.lists.length ? goVersus() : show('home'); return; }
+  if(!l){ root.innerHTML = `<div class="scr-head"><h1 class="h-disp">Tiers</h1><p>Rank a few titles first, then sort them from S to D here.</p></div><button class="btn">Start ranking</button>`; root.querySelector('.btn').onclick = ()=>S.lists.length ? show('versus') : show('home'); return; }
   if(l!==L()){ S.active = l.id; save(); }
   const by = Core.lanes(l), left = by.none.length;
   root.innerHTML = `<div class="scr-head"><div class="kicker">${esc(l.title)}</div><h1 class="h-disp">Tiers</h1><p>Tap a poster to move it. Tiers are your call, and they never change the order of your list.</p></div>
@@ -2589,7 +2614,7 @@ function renderTitle(arg){
   on('#tt-move', ()=>l.final ? openPlaceTitle(i) : toast('Finish ranking first, then you can move titles by hand.'));
   on('#tt-again', ()=>{ if(frozen()) return; const was = Core.clone(l), c = l.rankStats ? l.rankStats.comps : l.rank ? l.rank.comps : 0; Core.askAgain(l, i); l.rank.comps = Math.max(l.rank.comps, c||0); save(); show('rank'); offerUndo(was, 'Finding its new place'); });
   on('#tt-off', ()=>removeTitle(i));
-  on('#tt-go', goVersus);
+  on('#tt-go', goRank);
   on('#tt-add', ()=>{ if(!l) return show('home'); if(frozen()) return; if(l.final) return openPlaceTitle(i); if(l.rank){ Core.addTitles(l,[i]); save(); return show('rank'); } if(!l.seen.includes(i)) l.seen.push(i); save(); show('pick'); });
   const retry = root.querySelector('[data-retry]'); if(retry) retry.onclick = ()=>loadCrowd(true);
   root.querySelectorAll('[data-t]').forEach(b=>b.onclick = ()=>setTier(i, l.tier[i]===b.dataset.t ? null : b.dataset.t));
@@ -2600,11 +2625,11 @@ let checkHist = [];
 function renderCheck(root){
   const l = L(), c = Core.nextCheck(l); PAIR = null;
   if(l.locked){
-    root.innerHTML = `<div class="play-head"><div class="kicker">${esc(l.title)}</div><h1 class="h-disp">This list is locked</h1><p class="play-note">Unlock it to go over the order with matchups.</p></div><div class="play-tools"><button class="btn" id="ck-un">Unlock it</button><button class="btn ghost" id="ck-list">See my list</button></div>`;
+    root.innerHTML = `<div class="play-head">${playKick(l, 'Your list')}<h1 class="h-disp">This list is locked</h1><p class="play-note">Unlock it to go over the order with matchups.</p></div><div class="play-tools"><button class="btn" id="ck-un">Unlock it</button><button class="btn ghost" id="ck-list">See my list</button></div>`;
     $('#ck-un').onclick = ()=>setLock(l, false); $('#ck-list').onclick = ()=>show('results'); LOCK = false; return;
   }
   if(!c){
-    root.innerHTML = `<div class="play-head"><div class="kicker">${esc(l.title)}</div><h1 class="h-disp">Your order is settled</h1><p class="play-note">Every title has been compared with the ones around it.</p></div>
+    root.innerHTML = `<div class="play-head">${playKick(l, 'Your list')}<h1 class="h-disp">Your order is settled</h1><p class="play-note">Every title has been compared with the ones around it.</p></div>
       <div class="play-tools">${l.final.length<CATALOG.length?'<button class="btn" id="ck-add">Add a title</button>':''}<button class="btn ghost" id="ck-again">Go over it again</button><button class="btn ghost" id="ck-list">See my list</button></div>`;
     const a = $('#ck-add'); if(a) a.onclick = ()=>{ show('results'); openAddTitle(); };
     $('#ck-again').onclick = ()=>{ l.met = {}; checkHist = []; save(); renderRank(); }; $('#ck-list').onclick = ()=>show('results');
@@ -2898,6 +2923,48 @@ function takesFeedHTML(){
   out += `<div class="sec fl-wrap"><h3>Your takes</h3>${mine.length ? mine.map(i=>takeRow(i, myTakeHTML(i))).join('') : `<p class="compact-note">Say why a title sits where it does. Open one you’ve ranked and press Write your take.</p>`}</div>`;
   return out;
 }
+
+/* ---------- Versus: start something new, or carry on with a list ---------- */
+const STARTS = [
+  ['five', 'Quick start', ()=>'Pick five you’ve seen', [18,81,71]],
+  ['mcu-movies', 'MCU movies', ()=>`${CATALOG.filter(i=>i.c==='mcu-film').length} films`, [0,17,21]],
+  ['full-mcu', 'Full MCU', ()=>`${CATALOG.filter(i=>i.c==='mcu-film'||i.c==='mcu-tv').length} films, shows and specials`, [40,16,38]],
+  ['everything', 'The total list', ()=>`All ${CATALOG.length}, every era`, [75,59,5]],
+  ['custom', 'Custom', ()=>'Start from nothing', []]
+];
+function startList(key, typed){
+  const l = newListObj(typed || (PRESETS[key] && key!=='five' ? PRESETS[key].title : `My List ${S.lists.length+1}`));
+  if(key==='five') l.five = true;
+  S.lists.push(l); S.active = l.id; pendingPreset = key; save(); show('pick');
+}
+function openAs(l, screen){ S.active = l.id; save(); screen ? show(screen) : goToList(l); }
+function renderVersus(){
+  const root = $('#scr-versus'), mine = [...S.lists].sort((a,b)=>(b===L())-(a===L())), open = mine.filter(l=>!l.final), done = mine.filter(l=>l.final && !l.locked), next = open.find(l=>l.rank || l.seen.length);
+  const row = (l,sub,bar,btns)=>`<div class="vl" data-l="${esc(l.id)}"><div class="vl-art"></div><div class="vl-t"><b>${esc(l.title)}</b><span>${sub}</span>${bar}</div><div class="vl-b">${btns}</div></div>`;
+  root.innerHTML = `
+    <div class="field intro mini vs-top"><div class="intro-copy">
+      <h1 class="h-disp">What are we ranking?</h1>
+      <p>${S.lists.length ? 'Start a new list, or carry on with one of yours.' : 'Pick a starting point, then choose the better poster until your list is done.'}</p>
+      ${next ? `<button class="btn small" id="vs-next">Keep ranking ${esc(next.title)}</button>` : ''}</div>
+      <div class="vs-art" aria-hidden="true"><div></div><i class="vs">VS</i><div></div></div>
+    </div>
+    <h2 class="h-disp vs-h">New list</h2>
+    <div class="starts">${STARTS.map(([k,t,d,art])=>`<button class="start" data-start="${k}"><span class="st-art">${art.length ? '' : '<i></i><i></i><i>+</i>'}</span><span class="st-t"><b>${t}</b><span>${d()}</span></span></button>`).join('')}</div>
+    ${open.length ? `<h2 class="h-disp vs-h">Unfinished</h2><div class="vls">${open.map(l=>{ const st = listStatus(l); return row(l, st.sub, `<div class="bar-t"><i style="width:${st.pct}%"></i></div>`, `<button class="btn small" data-do="go">${st.cta}</button>`); }).join('')}</div>` : ''}
+    ${done.length ? `<h2 class="h-disp vs-h">Finished lists</h2><div class="vls">${done.map(l=>{ const n = Core.checksLeft(l), more = CATALOG.length-l.final.length;
+      return row(l, n ? `${n} quick matchup${n===1?'':'s'} left to double-check the order` : 'Every neighbour checked, so the order is settled', '', `${n ? '<button class="btn small ghost" data-do="rank">Double-check</button>' : ''}${more ? '<button class="btn small ghost" data-do="pick">Add titles</button>' : ''}`); }).join('')}</div>` : ''}`;
+  root.querySelectorAll('.vs-art>div').forEach((d,k)=>d.appendChild(posterEl([18,8][k], true)));
+  STARTS.forEach(([k,,,art])=>{ const a = root.querySelector(`[data-start="${k}"] .st-art`); art.forEach(i=>a.appendChild(posterEl(i))); });
+  root.querySelectorAll('[data-start]').forEach(b=>b.onclick = ()=>startList(b.dataset.start));
+  const nx = $('#vs-next'); if(nx) nx.onclick = ()=>openAs(next);
+  root.querySelectorAll('.vl').forEach(r=>{
+    const l = S.lists.find(x=>x.id===r.dataset.l), art = r.querySelector('.vl-art'); listStatus(l).art.slice(0,3).forEach(i=>art.appendChild(posterEl(i)));
+    r.querySelectorAll('[data-do]').forEach(b=>b.onclick = ()=>openAs(l, b.dataset.do==='go' ? '' : b.dataset.do));
+  });
+}
+// every matchup says which list it is for, with a way back to the start screen
+const playKick = (l, word)=>`<div class="kicker on-list">${word} <b>${esc(l.title)}</b><button class="link" data-switch>Switch list</button></div>`;
+document.addEventListener('click', e=>{ if(e.target.closest && e.target.closest('[data-switch]')) show('versus'); });
 
 const PLOTS = [
 "Held captive by the Ten Rings, Tony Stark builds an armored suit and breaks out, but fellow prisoner Yinsen dies buying him time. Back home he stops making weapons and learns his business partner, Obadiah Stane, ordered his kidnapping and has been arming the terrorists. Stane rips the reactor from Tony’s chest to power a giant suit, and Pepper Potts overloads the factory reactor to kill him. Tony then tells the press he is Iron Man. After the credits, Nick Fury brings up the Avengers.",
