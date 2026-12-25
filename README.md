@@ -11,7 +11,7 @@ The site is one file, `index.html`, with no build step and nothing to install. I
 - **Tiers**: S to D by tap or drag. Tiers never change the order of the list.
 - **Title pages**: your place, tier, grade out of 10, takes, and you against everyone.
 - **Takes**: a short opinion that always shows your rank and grade beside it. Words can be covered as a spoiler.
-- **Global**: everyone's order for the titles you've ranked, and everyone's takes. It stays closed until the service in `community/` is switched on. No numbers are made up in the meantime.
+- **Global**: everyone's order for the titles you've ranked, and everyone's takes. The service in `community/` counts the lists. A title gets a score from 20 rankings, and no numbers are made up before that.
 - **Sharing**: a link that holds the whole list with grades and takes, a picture of your top ten, or plain text. **Compare** shows a friend's list next to yours.
 - Several lists, head starts from lists you've finished, backups, dark and light.
 
@@ -24,7 +24,7 @@ Near the top of the script in `index.html`:
 
 ## Adding a title
 
-Titles are in `CATALOG`, one per line. Add new ones **at the end**. Never reorder, insert or delete, because saves and share links point at titles by their place. Then put its number in `NEW_SET` to give it the New badge and to keep takes on it covered.
+Titles are in `CATALOG`, one per line. Add new ones **at the end**. Never reorder, insert or delete, because saves and share links point at titles by their place. Then put its number in `NEW_SET` to give it the New badge and to keep takes on it covered. Its full plot goes at the same place in `PLOTS`; a title without one simply has no Spoilers section.
 
 ## Saves and links
 
