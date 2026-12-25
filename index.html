@@ -27,7 +27,7 @@ document.documentElement.dataset.theme=(function(){try{return localStorage.getIt
   --bg:#141012; --panel:#211b1e; --panel2:#2e262a; --line:rgba(255,255,255,.11);
   --txt:#fcf7f2; --dim:#cabfc1; --faint:#a3979a;
   --red:#d5202a; --red2:#b3151e; --gold:#ffc83d; --hot:#ff8087;
-  --hov:#3b3136; --goldtx:#ffc83d; --mint:#5fd6b4; --tlink:#b3151e; --hs:0;
+  --hov:#3b3136; --goldtx:#ffc83d; --mint:#5fd6b4; --tlink:#b3151e; --drop:#8f1019; --dropf:#7d0a12; --hs:0;
   --disp:'Anton','Arial Narrow',Impact,sans-serif;
   --body:'Archivo','Helvetica Neue',Arial,sans-serif;
   --hh:60px; --r:14px;
@@ -47,7 +47,7 @@ header{position:sticky;top:0;z-index:40;background:var(--red);padding-top:env(sa
 .hdr-in{max-width:1120px;height:var(--hh);margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .wordmark{display:flex;align-items:center;gap:10px;min-height:44px}
 .wordmark .slash{width:8px;height:26px;background:#fff;transform:skewX(-14deg)}
-.wordmark h1{font:400 23px/1 var(--disp);letter-spacing:.02em;white-space:nowrap;text-transform:uppercase}
+.wordmark .wm{font:400 23px/1 var(--disp);letter-spacing:.02em;white-space:nowrap;text-transform:uppercase}
 .hdr-actions{display:flex;gap:4px}
 .hdr-btn{font-weight:700;font-size:15px;min-height:44px;padding:0 14px;border-radius:10px;white-space:nowrap;transition:background .15s}
 .hdr-btn:hover,.hdr-btn.on{background:rgba(0,0,0,.24)}
@@ -110,7 +110,6 @@ header{position:sticky;top:0;z-index:40;background:var(--red);padding-top:env(sa
 .intro .link{color:#fff;text-decoration-color:rgba(255,255,255,.6);align-self:flex-start;padding:0}
 .wall{position:relative;overflow:hidden;margin-right:calc(-1*max(20px,50vw - 540px))}
 .wall-in{position:absolute;top:-14%;left:6%;width:118%;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;transform:rotate(-9deg)}
-.wall-in>div:nth-child(4n+2){margin-top:-60px;margin-bottom:60px}.wall-in>div:nth-child(4n){margin-top:-34px;margin-bottom:34px}
 .wall .poster{box-shadow:0 10px 24px rgba(60,0,4,.4)}
 
 /* ---------- lists ---------- */
@@ -337,7 +336,6 @@ header{position:sticky;top:0;z-index:40;background:var(--red);padding-top:env(sa
   .intro{display:flex;flex-direction:column;gap:0;min-height:0}
   .wall{order:-1;height:210px;margin-inline:-20px}
   .wall-in{top:-70px;left:-6%;width:112%;grid-template-columns:repeat(5,1fr);gap:9px}
-  .wall-in>div:nth-child(n){margin:0}
   .intro-copy{padding:22px 0 34px;width:100%}
   .intro .h-disp{font-size:clamp(44px,13vw,64px)}
   .intro p{font-size:17px;margin:12px 0 18px}
@@ -350,7 +348,7 @@ header{position:sticky;top:0;z-index:40;background:var(--red);padding-top:env(sa
 @media (max-width:600px){
   .screen{padding-inline:16px}.hdr-in{padding:0 14px 0 16px}
   .scrollrow{margin-inline:-16px;padding-inline:16px}.wall{margin-inline:-16px}
-  .wordmark h1{font-size:20px}.hdr-btn{padding:0 10px}
+  .wordmark .wm{font-size:20px}.hdr-btn{padding:0 10px}
   .pick-tools{grid-template-columns:1fr}.pick-tools .minibtn{flex:1 1 auto;padding:0 10px}
   .pod .p-name{min-height:3.75em}.podium{gap:10px}
   .play-tools{flex-wrap:nowrap}.play-tools .minibtn{flex:1;padding:0 10px}
@@ -383,23 +381,26 @@ header{position:sticky;top:0;z-index:40;background:var(--red);padding-top:env(sa
 /* ============================================================
    ADDED: headline treatment, light colours, tiers, title pages, Everyone, About, share picture, phone tabs
    ============================================================ */
-html[data-font=slant]{--disp:'MR Slant','Anton','Arial Narrow',Impact,sans-serif;--hs:.03em}
+html[data-font=slant]{--disp:'MR Slant','Anton','Arial Narrow',Impact,sans-serif;--hs:.012em;--ws:.065em}
 html[data-font=block]{--disp:'MR Block','Anton','Arial Narrow',Impact,sans-serif;--hs:.04em}
 html[data-font=comic]{--disp:'MR Comic','Anton','Arial Narrow',Impact,sans-serif;--hs:.01em}
 html[data-font=anton]{--disp:'Anton','Arial Narrow',Impact,sans-serif;--hs:0}
-/* spaced so no two letters touch, and flat: a shadow filled the gaps and made headlines hard to read */
-.h-disp,.cmp-name,.sim-ring .pct,.pod .p-n,.wordmark h1,.row .rk,.fl-rk,.fo-rk,.a-rk,.ev-row .rk,.dis-card .gap,.poster .fbt{letter-spacing:var(--hs,0)}
-.h-disp,.cmp-name,.wordmark h1,.poster .fbt{word-spacing:.08em}
+/* spacing: between the first, too tight version (-.022em) and the wide one (.03em); at .012em no two letters touch */
+.h-disp,.cmp-name,.sim-ring .pct,.pod .p-n,.wordmark .wm,.row .rk,.fl-rk,.fo-rk,.a-rk,.ev-row .rk,.dis-card .gap,.poster .fbt{letter-spacing:var(--hs,0)}
+.h-disp,.cmp-name,.wordmark .wm,.poster .fbt{word-spacing:var(--ws,.065em)}
+/* the drop shadow is for a screen's main title (its h1) and nothing smaller; short, so it stays out of the gaps between letters */
+h1.h-disp,h1.cmp-name,h1.pct{text-shadow:.035em .035em 0 var(--drop)}
+.field h1{--drop:var(--dropf)}
 .h-disp:focus{outline:none}
 @media (min-width:821px){.intro .h-disp{font-size:clamp(46px,6.4vw,80px)}}
 
 :root[data-theme=light]{
   color-scheme:light;--bg:#f7f2ee;--panel:#fff;--panel2:#ebe3dd;--hov:#ded3cb;--line:rgba(40,16,18,.16);
-  --txt:#1c1113;--dim:#594b4e;--faint:#6f6063;--hot:#b3151e;--goldtx:#7d5600;--mint:#0b6b52;--tlink:#ff8087;
+  --txt:#1c1113;--dim:#594b4e;--faint:#6f6063;--hot:#b3151e;--goldtx:#7d5600;--mint:#0b6b52;--tlink:#ff8087;--drop:rgba(213,32,42,.38);
 }
 @media (prefers-color-scheme:light){:root[data-theme=auto]{
   color-scheme:light;--bg:#f7f2ee;--panel:#fff;--panel2:#ebe3dd;--hov:#ded3cb;--line:rgba(40,16,18,.16);
-  --txt:#1c1113;--dim:#594b4e;--faint:#6f6063;--hot:#b3151e;--goldtx:#7d5600;--mint:#0b6b52;--tlink:#ff8087;
+  --txt:#1c1113;--dim:#594b4e;--faint:#6f6063;--hot:#b3151e;--goldtx:#7d5600;--mint:#0b6b52;--tlink:#ff8087;--drop:rgba(213,32,42,.38);
 }}
 header,.field,.vs,.flipcard .back,.btn{color:#fff}
 .field{--txt:#fcf7f2}
@@ -511,6 +512,16 @@ header,.field,.vs,.flipcard .back,.btn{color:#fff}
 @media (min-width:761px){.lane{grid-template-columns:76px minmax(0,1fr)}.lane-tab b{font-size:42px}.lane-it{width:96px}.lane-in{min-height:186px}}
 #toast button{flex:none}
 
+/* the first-visit poster wall drifts without end: every column holds its posters twice and moves up by exactly one set */
+.wall-in{height:128%;align-items:start}
+.wall-col{animation:drift 110s linear infinite;will-change:transform}
+.wall-col .poster{margin-bottom:14px}
+.wall-col:nth-child(2){margin-top:-60px}.wall-col:nth-child(4){margin-top:-34px}.wall-col:nth-child(5){display:none}
+@keyframes drift{to{transform:translateY(-50%)}}
+.wall.still .wall-col{animation-play-state:paused}
+@media (max-width:760px){.wall-in{height:360px}.wall-col:nth-child(n){margin:0;display:block}.wall-col{animation-duration:80s}.wall-col .poster{margin-bottom:9px}}
+@media (prefers-reduced-motion:reduce){.wall-col{animation:none!important}}
+
 /* takes, spoilers, grades, lock, open spots */
 .gr{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:24px;padding:0 6px;border:2px solid currentColor;border-radius:5px;font-weight:800;font-size:13px;line-height:1;font-variant-numeric:tabular-nums;color:var(--txt)}
 .r-meta .gr{height:20px;min-width:32px;font-size:12px;border-width:1.5px;color:var(--dim)}
@@ -551,7 +562,7 @@ textarea.inp{display:block;font:16px/1.45 var(--body);min-height:120px;padding:1
 <header>
   <div class="hdr-in">
     <button class="wordmark" data-nav="home" aria-label="Marvel Ranker home">
-      <span class="slash"></span><h1>Marvel Ranker</h1>
+      <span class="slash"></span><div class="wm">Marvel Ranker</div>
     </button>
     <nav class="hdr-actions" aria-label="Main">
       <button class="hdr-btn" data-nav="home" id="nav-results" hidden>My lists</button>
@@ -1290,6 +1301,26 @@ function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor
 function log2ceil(n){ return n<=1 ? 0 : Math.ceil(Math.log2(n)); }
 
 /* ---------- poster builder ---------- */
+const WALL = [[118,75,16,105,5,65,24,38,80],[21,9,69,26,92,0,43,78,29],[81,33,36,71,40,4,72,51,15],[17,59,8,37,84,35,13,106,61],[18,67,76,12,31,48,20,90,3]];
+// the first rows load at once, the rest a few at a time while the wall drifts toward them
+function fillWall(root){
+  const later = [];
+  WALL.forEach(ids=>{
+    const col = el('div','wall-col'); root.appendChild(col);
+    [...ids, ...ids].forEach((i,row)=>{
+      const p = posterEl(i), img = p.querySelector('img'); col.appendChild(p);
+      if(img && row>4){ img.remove(); later.push([row,p,img,col]); }
+    });
+  });
+  later.sort((a,b)=>a[0]-b[0]);
+  const more = ()=>{
+    if(!root.isConnected) return;
+    for(let k=0; k<later.length && k<8; k++){ const [,p,img] = later[k]; img.loading = 'eager'; p.appendChild(img); }
+    later.splice(0,8); if(later.length) setTimeout(more, 400);
+  };
+  setTimeout(more, 1200);
+  if(window.IntersectionObserver) new IntersectionObserver(e=>root.parentNode && root.parentNode.classList.toggle('still', !e[e.length-1].isIntersecting)).observe(root.parentNode);
+}
 function shade(hex, f){
   const n=parseInt(hex.slice(1),16), r=(n>>16)&255,g=(n>>8)&255,b=n&255;
   return `rgb(${Math.round(r*f)},${Math.round(g*f)},${Math.round(b*f)})`;
@@ -1417,7 +1448,7 @@ function show(name, arg){
   if(CUR!==name) return;
   drawTabs(name);
   // screen readers and keyboards start at the new screen's headline
-  const h = $(`#scr-${name} h2`); if(moved && h && !$('#modal-wrap').classList.contains('show')){ h.tabIndex = -1; h.focus({preventScroll:true}); }
+  const h = $(`#scr-${name} :is(h1,h2)`); if(moved && h && !$('#modal-wrap').classList.contains('show')){ h.tabIndex = -1; h.focus({preventScroll:true}); }
 }
 function redraw(){
   if(CUR==='rank' && L() && L().final && !checking) return show('results');
@@ -1474,7 +1505,7 @@ function renderHome(){
 
   root.innerHTML = hasLists ? `
     <div class="hub-head">
-      <div class="t"><h2 class="h-disp">${S.name ? esc(S.name)+'’s lists' : 'My lists'}</h2>
+      <div class="t"><h1 class="h-disp">${S.name ? esc(S.name)+'’s lists' : 'My lists'}</h1>
         <button class="icon-btn" id="btn-name" aria-label="Change your name">${ICON.edit}</button></div>
       <button class="btn small" id="btn-add">New list</button>
     </div>
@@ -1482,7 +1513,7 @@ function renderHome(){
     ${friends}${foot}` : `
     <div class="field intro">
       <div class="intro-copy">
-        <h2 class="h-disp">Rank every Marvel movie and show</h2>
+        <h1 class="h-disp">Rank every Marvel movie and show</h1>
         <p>Two posters, pick the better one, repeat. You end up with your full ranking of up to ${CATALOG.length} titles, ready to compare with friends.</p>
         <div class="intro-form">
           <label for="inp-name">Your name</label>
@@ -1501,7 +1532,7 @@ function renderHome(){
   root.querySelectorAll('[data-unfriend]').forEach(b=>b.onclick = ()=>removeFriend(+b.dataset.unfriend, renderHome));
 
   if(!hasLists){
-    [118,21,81,17,75,9,33,59,16,69,36,8,105,26,71,37,5,92,40,84].forEach(i=>{ const d = el('div'); d.appendChild(posterEl(i)); $('#wall').appendChild(d); });
+    fillWall($('#wall'));
     $('#btn-newlist').onclick = ()=>{ S.name = ($('#inp-name').value||'').trim(); save(); openNewListModal(); };
     $('#inp-name').addEventListener('keydown', e=>{ if(e.key==='Enter') $('#btn-newlist').click(); });
   } else {
@@ -1617,7 +1648,7 @@ function renderPick(){
   root.innerHTML = `
     <div class="scr-head">
       <div class="kicker">${esc(L().title)}</div>
-      <h2 class="h-disp">${editing ? 'Change what’s on this list' : L().five ? 'Pick five you’ve seen' : 'What have you seen?'}</h2>
+      <h1 class="h-disp">${editing ? 'Change what’s on this list' : L().five ? 'Pick five you’ve seen' : 'What have you seen?'}</h1>
       <p>${editing ? 'Taking a title off removes it from your ranking. New ones get placed with a few matchups.' : 'Tap everything you want to rank. You can add more later.'}</p>
     </div>
     <div class="pick-tools">
@@ -1767,7 +1798,7 @@ function renderTiers(){
   root.innerHTML = `
     <div class="play-head">
       <div class="kicker">${esc(L().title)}, warm-up</div>
-      <h2 class="h-disp">How was it?</h2>
+      <h1 class="h-disp">How was it?</h1>
       <div class="prog-wrap"><div class="bar-t"><i style="width:${Math.round(100*done/L().seen.length)}%"></i></div>
         <div class="prog-meta"><span>${done} of ${L().seen.length} sorted</span><span>Go with your gut</span></div></div>
     </div>
@@ -1830,7 +1861,7 @@ function drawArena(root, head, pct, noteL, noteR){
   root.innerHTML = `
     <div class="play-head">
       <div class="kicker">${esc(L().title)}</div>
-      <h2 class="h-disp">${head}</h2>
+      <h1 class="h-disp">${head}</h1>
       <div class="prog-wrap"><div class="bar-t"><i style="width:${pct}%"></i></div>
         <div class="prog-meta"><span>${noteL}</span><span>${noteR}</span></div></div>
     </div>
@@ -1942,7 +1973,7 @@ function renderResults(){
       <div class="res-copy">
         <div class="h-wrap">
           ${S.name ? `<div class="kicker">${esc(S.name)}’s ranking</div>` : ''}
-          <h2 class="h-disp">${esc(L().title)}</h2>
+          <h1 class="h-disp">${esc(L().title)}</h1>
           <div class="sub">${isFinal ? `${order.length} titles${stats}` : `${order.length} of ${L().seen.length} placed so far`}</div>
           ${isFinal ? `<button class="lock-chip" id="ra-lock">${L().locked ? `${ICON.lock}<span>Locked ${dayText(L().locked)}. <u>Unlock</u></span>` : `${ICON.unlock}<span>Still working on it. <u>Lock it</u></span>`}</button>` : ''}
         </div>
@@ -2121,7 +2152,7 @@ function renderCompare(arg){
   root.classList.toggle('has-friend', !!friend);
   root.innerHTML = `
     <div class="scr-head">
-      <h2 class="h-disp">${friend ? 'Compare with someone else' : 'Compare with a friend'}</h2>
+      ${friend ? '<h2 class="h-disp">Compare with someone else</h2>' : '<h1 class="h-disp">Compare with a friend</h1>'}
       <p>Open a friend’s link, or paste it here, to see their full list next to yours.</p>
     </div>
     <div class="cmp-input-wrap">
@@ -2163,7 +2194,7 @@ function runCompare(friend, myListId){
   const done = completedLists();
   if(!done.length){
     out.innerHTML = `
-      <div class="field cmp-field"><div class="cmp-hero solo"><div class="cmp-name">${esc(friend.name)}’s ${esc(friend.title && friend.title!=='their ranking' ? friend.title : 'ranking')}</div></div>
+      <div class="field cmp-field"><div class="cmp-hero solo"><h1 class="cmp-name">${esc(friend.name)}’s ${esc(friend.title && friend.title!=='their ranking' ? friend.title : 'ranking')}</h1></div>
         <div class="cmp-verdict">${friend.order.length} titles<small>Rank your own to see how you compare.</small></div>
         <div class="cmp-mine"><button class="btn" id="cmp-build">Make my list</button></div></div>
       <div class="fl-wrap" style="margin-top:14px">${fullListHTML(friend.order, null, '', friend.grades)}</div>`;
@@ -2220,7 +2251,7 @@ function runCompare(friend, myListId){
     <div class="field cmp-field">
       <div class="cmp-hero">
         <div class="cmp-name you">${esc(S.name||'You')}</div>
-        <div class="sim-ring"><div class="pct">${n>1 ? match+'%' : '–'}</div><div class="lbl">match</div></div>
+        <div class="sim-ring"><h1 class="pct"${n>1 ? ` aria-label="${match}% match with ${esc(friend.name)}"` : ''}>${n>1 ? match+'%' : '–'}</h1><div class="lbl">match</div></div>
         <div class="cmp-name them">${esc(friend.name)}</div>
       </div>
       <div class="cmp-verdict">${verdict}<small>${n} title${n===1?'':'s'} in common</small></div>
@@ -2420,10 +2451,10 @@ function drawTabs(name){
 let heldTier = null;
 function renderBoard(){
   const root = $('#scr-board'), l = listWithOrder();
-  if(!l){ root.innerHTML = `<div class="scr-head"><h2 class="h-disp">Tiers</h2><p>Rank a few titles first, then sort them from S to D here.</p></div><button class="btn">Start ranking</button>`; root.querySelector('.btn').onclick = ()=>S.lists.length ? goVersus() : show('home'); return; }
+  if(!l){ root.innerHTML = `<div class="scr-head"><h1 class="h-disp">Tiers</h1><p>Rank a few titles first, then sort them from S to D here.</p></div><button class="btn">Start ranking</button>`; root.querySelector('.btn').onclick = ()=>S.lists.length ? goVersus() : show('home'); return; }
   if(l!==L()){ S.active = l.id; save(); }
   const by = Core.lanes(l), left = by.none.length;
-  root.innerHTML = `<div class="scr-head"><div class="kicker">${esc(l.title)}</div><h2 class="h-disp">Tiers</h2><p>Tap a poster to move it. Tiers are your call, and they never change the order of your list.</p></div>
+  root.innerHTML = `<div class="scr-head"><div class="kicker">${esc(l.title)}</div><h1 class="h-disp">Tiers</h1><p>Tap a poster to move it. Tiers are your call, and they never change the order of your list.</p></div>
     ${listChips(l)}${left ? `<div class="btn-row" style="margin-top:14px"><button class="minibtn" id="bd-fill">Fill the rest from my order</button></div>` : ''}<div class="board"></div>`;
   bindListChips(root, 'board');
   const board = root.querySelector('.board');
@@ -2491,7 +2522,7 @@ function renderTitle(arg){
   root.innerHTML = `
     <div class="field ttl"><div>
       <div class="kicker" style="color:#fff">${r ? `#${r} of ${n} on ${esc(l.title)}` : waiting ? 'Waiting to be placed' : l ? `Not on ${esc(l.title)}` : 'Not ranked yet'} ${r ? movementHTML(l,i) : ''}</div>
-      <h2 class="h-disp">${esc(it.t)}</h2><div class="sub">${it.y}, ${esc(it.rt)}, ${CATS[it.c].label}</div>
+      <h1 class="h-disp">${esc(it.t)}</h1><div class="sub">${it.y}, ${esc(it.rt)}, ${CATS[it.c].label}</div>
       <div class="res-actions">${r ? `<button class="btn" id="tt-move">Move it</button>${n>2?'<button class="btn ghost" id="tt-again">Re-rank it</button>':''}${l.final && n>2?'<button class="btn ghost" id="tt-off">Take it off</button>':''}`
         : waiting ? '<button class="btn" id="tt-go">Keep ranking</button>' : '<button class="btn" id="tt-add">Add to my list</button>'}</div>
     </div><div class="ttl-art"><div class="ttl-rk ${r===1?'first':''}" role="img" aria-label="${r?'Rank '+r:'Not ranked'}">${r||'–'}</div></div></div>
@@ -2520,11 +2551,11 @@ let checkHist = [];
 function renderCheck(root){
   const l = L(), c = Core.nextCheck(l); PAIR = null;
   if(l.locked){
-    root.innerHTML = `<div class="play-head"><div class="kicker">${esc(l.title)}</div><h2 class="h-disp">This list is locked</h2><p class="play-note">Unlock it to go over the order with matchups.</p></div><div class="play-tools"><button class="btn" id="ck-un">Unlock it</button><button class="btn ghost" id="ck-list">See my list</button></div>`;
+    root.innerHTML = `<div class="play-head"><div class="kicker">${esc(l.title)}</div><h1 class="h-disp">This list is locked</h1><p class="play-note">Unlock it to go over the order with matchups.</p></div><div class="play-tools"><button class="btn" id="ck-un">Unlock it</button><button class="btn ghost" id="ck-list">See my list</button></div>`;
     $('#ck-un').onclick = ()=>setLock(l, false); $('#ck-list').onclick = ()=>show('results'); LOCK = false; return;
   }
   if(!c){
-    root.innerHTML = `<div class="play-head"><div class="kicker">${esc(l.title)}</div><h2 class="h-disp">Your order is settled</h2><p class="play-note">Every title has been compared with the ones around it.</p></div>
+    root.innerHTML = `<div class="play-head"><div class="kicker">${esc(l.title)}</div><h1 class="h-disp">Your order is settled</h1><p class="play-note">Every title has been compared with the ones around it.</p></div>
       <div class="play-tools">${l.final.length<CATALOG.length?'<button class="btn" id="ck-add">Add a title</button>':''}<button class="btn ghost" id="ck-again">Go over it again</button><button class="btn ghost" id="ck-list">See my list</button></div>`;
     const a = $('#ck-add'); if(a) a.onclick = ()=>{ show('results'); openAddTitle(); };
     $('#ck-again').onclick = ()=>{ l.met = {}; checkHist = []; save(); renderRank(); }; $('#ck-list').onclick = ()=>show('results');
@@ -2572,7 +2603,7 @@ function renderEveryone(){
     body += `<div class="sec fl-wrap"><div class="card"><h3>${on?'Your list counts':'Count my list'}</h3><p>${on?`“${esc(l?l.title:'Your list')}” is counted, with no name on it. It updates as you change it.`:'Your longest finished list is added to everyone’s scores. Only the order is sent, never your name.'}</p><div class="btn-row"><button class="btn small" id="ev-count" ${l||on?'':'disabled'}>${on?'Take my list out':'Count my list'}</button><button class="link" data-nav2="about">What is kept</button></div>${l||on?'':'<p>Finish a list of five or more first.</p>'}</div></div>`;
   }
   body += takesFeedHTML();
-  root.innerHTML = `<div class="field hero"><h2 class="h-disp">Global ranking</h2><p>${hero}</p>${btns?`<div class="btn-row">${btns}</div>`:''}</div>${body}`;
+  root.innerHTML = `<div class="field hero"><h1 class="h-disp">Global ranking</h1><p>${hero}</p>${btns?`<div class="btn-row">${btns}</div>`:''}</div>${body}`;
   root.querySelectorAll('[data-mth]').forEach(h=>h.appendChild(posterEl(+h.dataset.mth)));
   root.querySelectorAll('[data-info]').forEach(b=>b.onclick = ()=>show('title',{i:+b.dataset.info})); bindTakes(root);
   root.querySelectorAll('[data-nav2]').forEach(b=>b.onclick = ()=>show(b.dataset.nav2));
@@ -2603,9 +2634,9 @@ async function drawPicture(l, name){
   // dot screen, growing toward the top corners and clear of the words
   c.fillStyle = '#a5131c'; for(let y=0;y<26;y++) for(let x=0;x<34;x++){ const px = x*34+(y%2?17:0), py = y*34, d = Math.min(Math.hypot(px-W,py),1e9)/760, r = 17*(1-d); if(r>1.5){ c.beginPath(); c.arc(px,py,r,0,7); c.fill(); } }
   const fit = (t,mk,z,max)=>{ do{ c.font = mk(z); z -= 2; }while(z>22 && c.measureText(t).width>max); };
-  const big = (t,x,y,z,col)=>{ c.letterSpacing = (z*.045)+'px'; c.fillStyle = col||'#fff'; c.fillText(t,x,y); c.letterSpacing = '0px'; };
+  const big = (t,x,y,z,col,sh)=>{ c.letterSpacing = (z*.015)+'px'; if(sh){ c.fillStyle = '#7d0a12'; c.fillText(t, x+z*.035, y+z*.035); } c.fillStyle = col||'#fff'; c.fillText(t,x,y); c.letterSpacing = '0px'; };
   const words = ['','','two','three','four','five','six','seven','eight','nine','ten'], head = `${name ? name+'’s' : 'My'} top ${words[n]}`.toUpperCase();
-  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; fit(head, disp, 118, 900); const hz = parseFloat(c.font.split(' ')[1]); big(head, W/2, 142, hz);
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; fit(head, disp, 118, 900); const hz = parseFloat(c.font.split(' ')[1]); big(head, W/2, 142, hz, '#fff', true);
   c.fillStyle = '#fff'; fit(`${l.title}, ${o.length} ranked`, z=>txt(z,600), 32, 900); c.fillText(`${l.title}, ${o.length} ranked`, W/2, 196);
   const pod = [[1,150,250,262],[0,394,222,292],[2,692,250,262]].filter(p=>p[0]<n);
   pod.forEach(([k,x,y,w])=>{
@@ -2644,7 +2675,7 @@ function openColours(){
   menu('Colours', [{t:'Dark',d:'The way it has always looked',fn:set('dark')},{t:'Light',d:'Paper background, same red',fn:set('light')},{t:'Match my device',d:'Follows your light or dark setting',fn:set('auto')}]);
 }
 function renderAbout(){
-  $('#scr-about').innerHTML = `<div class="field hero"><h2 class="h-disp">About</h2><p>Marvel Ranker is an unofficial fan site. It isn’t made, approved or paid for by Marvel or Disney.</p></div><div class="about">
+  $('#scr-about').innerHTML = `<div class="field hero"><h1 class="h-disp">About</h1><p>Marvel Ranker is an unofficial fan site. It isn’t made, approved or paid for by Marvel or Disney.</p></div><div class="about">
     <h3>How ranking works</h3><p>Each title is compared with the middle of your list, then the middle of the half it lands in, until it has a place. It never asks what it can already work out.</p><p>Scores out of 10 come from a title’s place on your list alone. Tiers are your own call, and so are grades. Neither changes scores or order. Lock a list to keep its order as it is.</p>
     <h3>What is kept, and where</h3><p>Your lists are saved in this browser. There is no account, no ads and no tracking. Copy a backup to move them to another device.</p><p>A share link holds the list itself, your grades and takes for it, and the name you typed. It isn’t stored anywhere, but anyone with the link can read it.</p>
     <p>${Crowd.on ? 'If you press “Count my list” on the Global page, the order of one list is sent and stored with a random code, never your name. To stop misuse, your connection is remembered in scrambled form until the end of the day. “Take my list out” deletes the list, and a list nobody has touched for 18 months is deleted by itself. A take is sent only when you post it, with your name, rank and grade. Removing it deletes it, and anyone can report one.' : 'The global ranking isn’t open yet, so nothing you rank leaves this browser unless you share it.'}</p>
@@ -2674,7 +2705,7 @@ function bindGrip(g, row){
 
 /* ---------- a save that can't be read ---------- */
 function renderBroken(root){
-  root.innerHTML = `<div class="scr-head"><h2 class="h-disp">Couldn’t load your lists</h2><p>Something in this browser’s saved copy can’t be read. Nothing has been deleted.</p></div><div class="btn-row"><button class="btn" id="bk-try">Try again</button><button class="btn ghost" id="bk-restore">Restore a backup</button><button class="link" id="bk-new">Start over</button></div>`;
+  root.innerHTML = `<div class="scr-head"><h1 class="h-disp">Couldn’t load your lists</h1><p>Something in this browser’s saved copy can’t be read. Nothing has been deleted.</p></div><div class="btn-row"><button class="btn" id="bk-try">Try again</button><button class="btn ghost" id="bk-restore">Restore a backup</button><button class="link" id="bk-new">Start over</button></div>`;
   $('#bk-try').onclick = ()=>location.reload(); $('#bk-restore').onclick = importSaveModal;
   $('#bk-new').onclick = ()=>modal('Start over?', 'The copy that can’t be read is put aside, and you begin with an empty site.', [{label:'Keep it',cls:'minibtn'},{label:'Start over',fn:()=>{ try{ localStorage.setItem(KEY+'.broken', BROKEN); [KEY,KEY+'.bak',KEY_V1].forEach(k=>localStorage.removeItem(k)); }catch(e){} BROKEN = null; S = blankState(); show('home'); }}]);
 }
