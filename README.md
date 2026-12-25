@@ -1,31 +1,41 @@
 # Marvel Ranker
 
-One self-contained web app (`index.html`) that builds your definitive ranking of every Marvel film and show — 119 titles through December 2026, from *Howard the Duck* to *Avengers: Doomsday* — through quick head-to-head matchups.
+Rank every Marvel film and show, two posters at a time, then compare with friends. Live at https://adamadlerdesign-sys.github.io/marvel-ranker/
 
-## How it works
+The site is one file, `index.html`, with no build step and nothing to install. It works from GitHub Pages, any other web host, or opened straight from disk.
 
-Pick everything you've seen, optionally do a 10-second-per-title warm-up (Loved / Liked / Fine / Nah) that cuts matchups by about a third, then settle it in the arena: two posters, tap the better one, or swipe toward it on a phone. The engine uses binary insertion sort, so every pick is placed with transitive logic (if you ranked A over B and B over C, it never asks about A vs C) — a 60-title list takes roughly 300 matchups instead of 1,770 brute-force pairs. Progress autosaves in the browser after every tap, so you can close the tab and resume any time.
+## What it does
 
-Every poster in the arena, warm-up and podium flips over (the ⓘ button) to show the premise, director, cast and runtime — for when you can't quite place a title mid-matchup. When you finish you get the full ranked list with podium, category filters (MCU films, MCU TV, Fox, Sony, Marvel Television, classics), search, and editing: tap a title to move it to any spot (or drag on a computer), with undo. **Add a title** lets you pick a movie or show and drop it at the exact spot you want. Or let the matchups decide: adding a title you watch later only takes a handful of matchups, since it binary-searches into your existing list.
+- **Versus**: pick everything you've seen, do a quick warm-up if you like, then pick the better of two. Each title is compared with the middle of the part it could land in, so 60 titles take about 300 matchups instead of 1,770. *Too close, skip* puts two titles side by side. Progress saves after every tap.
+- **My list**: podium, search, filters, drag to reorder, add a title at any spot, and undo on every change. Arrows show how far a title moved since last time. Lock a list to keep its order as it is.
+- **Tiers**: S to D by tap or drag. Tiers never change the order of the list.
+- **Title pages**: your place, tier, grade out of 10, takes, and you against everyone.
+- **Takes**: a short opinion that always shows your rank and grade beside it. Words can be covered as a spoiler.
+- **Global**: everyone's order for the titles you've ranked, and everyone's takes. It stays closed until the service in `community/` is switched on. No numbers are made up in the meantime.
+- **Sharing**: a link that holds the whole list with grades and takes, a picture of your top ten, or plain text. **Compare** shows a friend's list next to yours.
+- Several lists, head starts from lists you've finished, backups, dark and light.
 
-## Multiple lists
+## Settings
 
-You can keep several rankings at once — say *MCU Movies*, *Full MCU*, and *The Total List* — with one-tap presets for the common ones. Lists are smart about each other: if a new list's titles are all covered by one you've already finished, its order derives instantly with zero matchups; if they overlap partially, a "head start" keeps your existing order as the backbone so you only rank the new titles. You never answer the same matchup twice. Each list shares, compares, and re-ranks independently, and older single-ranking saves migrate automatically.
+Near the top of the script in `index.html`:
 
-## Sharing & comparing
+- `communityUrl`: the address of the service in `community/`. Empty keeps Global closed.
+- `minRankings`: how many lists a title needs before its global score shows.
 
-"Copy share link" produces a URL with your entire ranking encoded in the fragment — and the compare view shows your friend's **complete list in their own order** next to where you put each title, with tabs for your full list, a side-by-side of shared titles, and highlights; plus your complete list as shareable text — no server, no accounts. Friends' rankings are saved locally so you can re-compare any time. "Copy a backup" and "Restore a backup" on the home page move everything to another device.
+## Adding a title
 
-## Hosting
+Titles are in `CATALOG`, one per line. Add new ones **at the end**. Never reorder, insert or delete, because saves and share links point at titles by their place. Then put its number in `NEW_SET` to give it the New badge and to keep takes on it covered.
 
-It's one file with zero dependencies. Options:
+## Saves and links
 
-1. **GitHub Pages** (recommended): push this repo, then Settings → Pages → deploy from branch → root. Your app lives at `https://<user>.github.io/marvel-ranker/` and share links work out of the box.
-2. **Netlify Drop / Vercel**: drag `index.html` in.
-3. **Just send the file**: it works opened directly from disk, too.
+Saves stay in the browser under `marvelRankerV2`, in the same shape as before with extra fields beside it. Saves, backups and links from every earlier version still open. Grades and takes sit at the end of a share link, where older versions stop reading. The version before this one is commit `431f9e7`.
 
-## Updating the catalog
+## Tests
 
-Titles live in the `CATALOG` array at the top of the script in `index.html`. To add new releases, **append to the end of the array** — never reorder or insert, because share codes and saves reference titles by index. Poster art hotlinks Wikipedia's poster images; any title without a working image gets a styled fallback card automatically.
+- `node tests/core.test.js` checks the ranking rules, and old saves and links, using the earlier version's own code.
+- `node tests/site.test.js` walks the whole site. It needs `npm i --no-save jsdom`.
+- `node tests/worker.test.mjs` checks the service. It needs `npm i --no-save miniflare@4`.
 
-The old Create React App prototype is preserved in `src/`.
+## Rights
+
+Unofficial fan site, not connected with Marvel or Disney. Posters belong to their studios and load from the sites that host them. The headline font is Barlow Condensed and the text font is Archivo, both under the SIL Open Font License and built into the file.
